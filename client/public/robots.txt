@@ -9,3 +9,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://www.florwensky-tech.com/sitemap.xml

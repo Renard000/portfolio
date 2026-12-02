@@ -8,6 +8,9 @@ import ContentService from '../bll/services/ContentService.js';
 import * as siteContent from '../domain/content/siteContent.js';
 import { toDashboardModel } from './controllers/AdminDashboardController.jsx';
 import { DASHBOARD } from './testUtils.jsx';
+import { readFileSync } from 'node:fs';
+import { SITE_URL, canonicalUrl } from '../domain/content/seoContent.js';
+import { NAV_LINKS } from './views/components/Navbar.jsx';
 
 const logged = (over = {}) => {
   const s = makeServices(over);
@@ -63,6 +66,30 @@ describe('SEO : titre et description par page', () => {
     await waitFor(() =>
       expect(document.head.querySelector('meta[name="robots"]')?.content).toBe('noindex')
     );
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+  });
+
+  it('adresse officielle de la page, sur le domaine du site et sans barre finale', async () => {
+    renderApp('/blog/redux-sans-hooks/');
+    await waitFor(() =>
+      expect(document.head.querySelector('link[rel="canonical"]')?.href).toBe(
+        'https://www.florwensky-tech.com/blog/redux-sans-hooks'
+      )
+    );
+    expect(document.head.querySelector('meta[property="og:url"]')?.content).toBe(
+      'https://www.florwensky-tech.com/blog/redux-sans-hooks'
+    );
+    expect(canonicalUrl('/')).toBe('https://www.florwensky-tech.com/');
+  });
+
+  it('plan du site : toutes les pages du menu, sur le domaine officiel', () => {
+    // Vitest s'exécute depuis le dossier client
+    const publicFile = (name) => readFileSync(`public/${name}`, 'utf8');
+    const sitemap = publicFile('sitemap.xml');
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    for (const { to } of [...NAV_LINKS, { to: '/contact' }])
+      expect(locs).toContain(canonicalUrl(to));
+    expect(publicFile('robots.txt')).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
   });
 });
 

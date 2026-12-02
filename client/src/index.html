@@ -22,8 +22,55 @@
       property="og:description"
       content="Projets web, mobiles et IA, blog, formations vidéo et certifications."
     />
+    <meta property="og:site_name" content="Florwensky Paniague" />
+    <meta property="og:image" content="https://www.florwensky-tech.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#0a0b10" />
+    <!-- Fiche « personne » pour Google : relie le site au nom et aux profils publics -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.florwensky-tech.com/#site",
+            "name": "Florwensky Paniague",
+            "url": "https://www.florwensky-tech.com/",
+            "inLanguage": ["fr-CA", "en-CA"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.florwensky-tech.com/#person",
+            "name": "Florwensky Paniague",
+            "url": "https://www.florwensky-tech.com/",
+            "image": "https://www.florwensky-tech.com/florwensky-paniague.jpg",
+            "jobTitle": "Développeur full-stack",
+            "email": "mailto:pflorwensky@gmail.com",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Wozolab",
+              "url": "https://wozolabwaste.com"
+            },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Collège LaSalle" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Montréal",
+              "addressRegion": "QC",
+              "addressCountry": "CA"
+            },
+            "knowsAbout": ["React", "Java", "Spring Boot", "Python", "Flutter", "AWS"],
+            "sameAs": [
+              "https://www.linkedin.com/in/florwensky-paniague-63b80622a",
+              "https://github.com/Renard000",
+              "https://www.upwork.com/freelancers/~017c7de346bbaaed72"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

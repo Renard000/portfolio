@@ -1,5 +1,11 @@
 /** Titres et descriptions des pages (onglet du navigateur et moteurs de recherche). */
 export const SITE_NAME = 'Florwensky Paniague';
+/** Adresse officielle du site : celle que Google doit retenir pour chaque page. */
+export const SITE_URL = 'https://www.florwensky-tech.com';
+
+/** Adresse complète d'une page, sans barre finale (sauf l'accueil). */
+export const canonicalUrl = (pathname) =>
+  SITE_URL + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''));
 
 const DEFAULT = {
   title: 'Développeur full-stack à Montréal',

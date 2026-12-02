@@ -71,7 +71,7 @@ class LayoutController extends Component {
       );
     return (
       <NewItemsContext.Provider value={this.contextValue()}>
-        <PageMeta {...meta} />
+        <PageMeta {...meta} path={location.pathname} />
         <a
           href="#contenu"
           className="visually-hidden-focusable pf-btn pf-btn--pri"
